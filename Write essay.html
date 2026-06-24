@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write an essay</title>
+    <style>
+        body{
+            background-color: rgb(23, 240, 240) ;
+        }
+        .heading{
+            background-color:rgb(23, 32, 153);
+            color: white;
+            text-align: center;
+            font-size: 40px;
+            font-weight: bold;
+            margin-left: 400px;
+            margin-right: 400px;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        .placeholder{
+            text-align: center;
+        }
+        label{
+            background-color:rgb(23, 32, 153) ;
+            color: white;
+            border-radius: 5px;
+            padding: 5px 10px; 
+
+        }
+        form{
+            text-align: center;
+            
+            color: white;
+            margin-top: 20px;
+        }
+        button{
+            padding: 10px 20px;
+            background-color: rgb(23, 32, 153) ;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <h1 class="heading">Write an essay</h1>
+    <div class="placeholder">
+        <label for="Subject">Subject:</label>
+        <input type="text" id="Subject" placeholder="Enter subject type">
+
+        <label for="User name">User name</label>
+        <input type="text" id="User name" placeholder="Enter your name">
+    </div>	
+    <form action="essay.html" method="GET">
+        <label>Topic Name:</label>
+        <input type="text" name="topic" id="topic" placeholder="Enter Topic Name ">
+    
+        <br><br>
+    
+        <button type="submit">Load</button>
+    </form>
+</body>
+</html>
