@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>See Essays</title>
+
+        <style>
+
+        body{
+        background:rgb(23,240,240);
+        font-family:Arial;
+        }
+
+        .heading{
+        background:rgb(23,32,153);
+        color:white;
+        text-align:center;
+        padding:25px;
+        width:600px;
+        margin:30px auto;
+        border-radius:10px;
+        }
+
+        #essayList{
+        width:800px;
+        margin:auto;
+        }
+
+        .card{
+        background:white;
+        padding:20px;
+        margin:20px 0;
+        border-radius:10px;
+        box-shadow:0 0 10px gray;
+        }
+
+        button{
+
+        background:rgb(23,32,153);
+        color:white;
+        border:none;
+        padding:8px 20px;
+        margin-right:10px;
+        border-radius:5px;
+        cursor:pointer;
+        }
+
+        button:hover{
+
+        background:rgb(15,20,110);
+
+        }
+
+        </style>
+
+    </head>
+    <body>
+
+        <h1 class="heading">All Essays</h1>
+
+        <div id="essayList"></div>
+
+
+
+        <script>
+
+            let essays = JSON.parse(localStorage.getItem("essays")) || {};
+
+            let output="";
+
+            for(let topic in essays){
+
+            output+=`
+
+            <div class="card">
+
+            <h2>${topic}</h2>
+
+            <p><b>Date :</b> ${essays[topic].date}</p>
+
+            <button onclick="openEssay('${topic}')">Open</button>
+
+            <button onclick="deleteEssay('${topic}')">Delete</button>
+
+            </div>
+
+            `;
+
+            }
+
+            if(output==""){
+
+            output="<h2 style='text-align:center;'>No Essays Found</h2>";
+
+            }
+
+            document.getElementById("essayList").innerHTML=output;
+
+            function openEssay(topic){
+
+            window.location.href="essay.html?topic="+encodeURIComponent(topic);
+
+            }
+
+            function deleteEssay(topic){
+
+            if(confirm("Delete this essay?")){
+
+            let essays=JSON.parse(localStorage.getItem("essays"))||{};
+
+            delete essays[topic];
+
+            localStorage.setItem("essays",JSON.stringify(essays));
+
+            location.reload();
+
+            }
+
+            }
+
+        </script>
+
+    </body>
+</html>
